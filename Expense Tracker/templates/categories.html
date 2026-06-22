@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0">Categories</h5>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCatModal">
+    <i class="bi bi-plus-lg"></i> Add Category
+  </button>
+</div>
+
+<div class="row g-3">
+  {% for type_label, type_val in [('Expense Categories','expense'),('Income Categories','income')] %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-0 fw-semibold">{{ type_label }}</div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for c in categories if c.type == type_val %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+              {{ c.name }}
+              {% if not c.user_id %}<span class="badge bg-secondary ms-1 small">predefined</span>{% endif %}
+            </span>
+            {% if c.user_id %}
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" onclick="openEditCat({{ c.id }}, '{{ c.name }}', '{{ c.type }}')">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <form method="POST" class="d-inline" onsubmit="return confirm('Delete this category?')">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="{{ c.id }}">
+                <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+            {% endif %}
+          </li>
+          {% else %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addCatModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <form method="POST">
+        <input type="hidden" name="action" value="add">
+        <div class="modal-header"><h5 class="modal-title">Add Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select name="type" class="form-select" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editCatModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <form method="POST" id="editCatForm">
+        <input type="hidden" name="action" value="edit">
+        <input type="hidden" name="id" id="editCatId">
+        <div class="modal-header"><h5 class="modal-title">Edit Category</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" id="editCatName" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <select name="type" id="editCatType" class="form-select" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+function openEditCat(id, name, type) {
+  document.getElementById('editCatId').value = id;
+  document.getElementById('editCatName').value = name;
+  document.getElementById('editCatType').value = type;
+  new bootstrap.Modal(document.getElementById('editCatModal')).show();
+}
+</script>
+{% endblock %}

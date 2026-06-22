@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customer Management{% endblock %}
+{% block content %}
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-person-lines-fill"></i></div>
+      <div><div class="stat-label">Total Customers</div><div class="stat-value">142</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-patch-check-fill"></i></div>
+      <div><div class="stat-label">Active Customers</div><div class="stat-value text-success">118</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon orange"><i class="bi bi-funnel-fill"></i></div>
+      <div><div class="stat-label">Active Leads</div><div class="stat-value text-warning">27</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon teal"><i class="bi bi-chat-dots-fill"></i></div>
+      <div><div class="stat-label">Open Feedbacks</div><div class="stat-value">5</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-3" id="crmTabs">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabCustomers">Customers</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabLeads">Leads</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabFeedback">Feedback</a></li>
+</ul>
+
+<div class="tab-content">
+  <!-- Customers Tab -->
+  <div class="tab-pane fade show active" id="tabCustomers">
+    <div class="page-header">
+      <h5>Customer List</h5>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCustModal">
+        <i class="bi bi-plus-lg"></i> Add Customer
+      </button>
+    </div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>Customer</th><th>Company</th><th>Phone</th><th>Total Orders</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="fw-medium">Tech Innovators Pvt Ltd</div><div class="text-muted small">contact@techinnovators.com</div></td>
+                <td>Tech Innovators</td><td>+91 98100 11223</td><td>12</td>
+                <td><span class="badge status-active">Active</span></td>
+                <td><button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td><div class="fw-medium">Sunrise Retail</div><div class="text-muted small">info@sunriseretail.in</div></td>
+                <td>Sunrise Retail</td><td>+91 91234 56789</td><td>7</td>
+                <td><span class="badge status-active">Active</span></td>
+                <td><button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td><div class="fw-medium">Green Valley Farms</div><div class="text-muted small">gvf@gmail.com</div></td>
+                <td>Green Valley</td><td>+91 87654 32100</td><td>2</td>
+                <td><span class="badge status-inactive">Inactive</span></td>
+                <td><button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leads Tab -->
+  <div class="tab-pane fade" id="tabLeads">
+    <div class="page-header">
+      <h5>Lead Pipeline</h5>
+      <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Add Lead</button>
+    </div>
+    <div class="row g-3">
+      {% for stage, color in [('New','blue'),('Contacted','orange'),('Qualified','teal'),('Converted','green')] %}
+      <div class="col-md-3">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span>{{ stage }}</span>
+            <span class="badge bg-secondary">{% if stage=='New' %}8{% elif stage=='Contacted' %}6{% elif stage=='Qualified' %}9{% else %}4{% endif %}</span>
+          </div>
+          <div class="card-body p-2">
+            <div class="kanban-card">
+              <div class="task-title">Alpha Solutions</div>
+              <div class="task-meta"><i class="bi bi-person me-1"></i>₹1,20,000 potential</div>
+            </div>
+            <div class="kanban-card">
+              <div class="task-title">Beta Corp</div>
+              <div class="task-meta"><i class="bi bi-person me-1"></i>₹85,000 potential</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Feedback Tab -->
+  <div class="tab-pane fade" id="tabFeedback">
+    <div class="page-header"><h5>Feedback & Complaints</h5></div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light"><tr><th>Customer</th><th>Type</th><th>Message</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Tech Innovators</td>
+                <td><span class="badge bg-danger-subtle text-danger">Complaint</span></td>
+                <td class="text-truncate" style="max-width:200px">Delivery was delayed by 3 days.</td>
+                <td>10 Jul 2025</td>
+                <td><span class="badge status-pending">Open</span></td>
+              </tr>
+              <tr>
+                <td>Sunrise Retail</td>
+                <td><span class="badge bg-success-subtle text-success">Feedback</span></td>
+                <td class="text-truncate" style="max-width:200px">Great service, very satisfied!</td>
+                <td>8 Jul 2025</td>
+                <td><span class="badge status-done">Resolved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Customer Modal -->
+<div class="modal fade" id="addCustModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add Customer</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Customer / Company Name</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Contact Person</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Phone</label><input type="text" class="form-control"></div>
+          <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" rows="2"></textarea></div>
+          <div class="col-md-6"><label class="form-label">Status</label>
+            <select class="form-select"><option>Active</option><option>Inactive</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary">Add Customer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% block title %}Sales & Invoices{% endblock %}
+{% block page_title %}Sales & Invoices{% endblock %}
+{% block content %}
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-graph-up-arrow"></i></div>
+      <div><div class="stat-label">Total Sales</div><div class="stat-value text-success">₹4,28,500</div><div class="stat-sub">This month</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-receipt-cutoff"></i></div>
+      <div><div class="stat-label">Invoices</div><div class="stat-value">38</div><div class="stat-sub">This month</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon orange"><i class="bi bi-hourglass-split"></i></div>
+      <div><div class="stat-label">Pending</div><div class="stat-value text-warning">₹62,000</div><div class="stat-sub">11 invoices</div></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="bi bi-exclamation-circle-fill"></i></div>
+      <div><div class="stat-label">Overdue</div><div class="stat-value text-danger">₹18,500</div><div class="stat-sub">3 invoices</div></div>
+    </div>
+  </div>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabInvoices">Invoices</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabOrders">Sales Orders</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabPayments">Payments</a></li>
+</ul>
+
+<div class="tab-content">
+  <!-- Invoices -->
+  <div class="tab-pane fade show active" id="tabInvoices">
+    <div class="page-header">
+      <h5>All Invoices</h5>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#createInvoiceModal">
+        <i class="bi bi-plus-lg"></i> Create Invoice
+      </button>
+    </div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr><th>Invoice #</th><th>Customer</th><th>Date</th><th>Due Date</th><th>Amount</th><th>Tax</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold text-primary">#INV-0038</td>
+                <td>Tech Innovators</td><td>10 Jul 2025</td><td>25 Jul 2025</td>
+                <td class="fw-semibold">₹45,000</td><td>₹8,100</td>
+                <td><span class="badge status-pending">Pending</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1" title="View"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-sm btn-outline-success me-1" title="Download PDF"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-semibold text-primary">#INV-0037</td>
+                <td>Sunrise Retail</td><td>5 Jul 2025</td><td>20 Jul 2025</td>
+                <td class="fw-semibold">₹28,000</td><td>₹5,040</td>
+                <td><span class="badge status-paid">Paid</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-sm btn-outline-success me-1"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-semibold text-primary">#INV-0035</td>
+                <td>Green Valley Farms</td><td>25 Jun 2025</td><td>10 Jul 2025</td>
+                <td class="fw-semibold">₹18,500</td><td>₹3,330</td>
+                <td><span class="badge status-overdue">Overdue</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-sm btn-outline-success me-1"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales Orders -->
+  <div class="tab-pane fade" id="tabOrders">
+    <div class="page-header">
+      <h5>Sales Orders</h5>
+      <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> New Order</button>
+    </div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light"><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">#SO-0021</td><td>Tech Innovators</td><td>12 Jul 2025</td><td>3</td>
+                <td>₹53,100</td><td><span class="badge status-progress">Processing</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">#SO-0020</td><td>Sunrise Retail</td><td>8 Jul 2025</td><td>5</td>
+                <td>₹33,040</td><td><span class="badge status-done">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payments -->
+  <div class="tab-pane fade" id="tabPayments">
+    <div class="page-header"><h5>Payment Tracking</h5></div>
+    <div class="card">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="table-light"><tr><th>Invoice #</th><th>Customer</th><th>Amount</th><th>Paid On</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">#INV-0037</td><td>Sunrise Retail</td><td>₹33,040</td>
+                <td>21 Jul 2025</td><td>Bank Transfer</td><td><span class="badge status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">#INV-0036</td><td>Alpha Corp</td><td>₹12,000</td>
+                <td>18 Jul 2025</td><td>UPI</td><td><span class="badge status-paid">Paid</span></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">#INV-0038</td><td>Tech Innovators</td><td>₹53,100</td>
+                <td>—</td><td>—</td><td><span class="badge status-pending">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Create Invoice Modal -->
+<div class="modal fade" id="createInvoiceModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Create Invoice</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Customer</label>
+            <select class="form-select"><option>Tech Innovators</option><option>Sunrise Retail</option><option>Green Valley Farms</option></select>
+          </div>
+          <div class="col-md-3"><label class="form-label">Invoice Date</label><input type="date" class="form-control"></div>
+          <div class="col-md-3"><label class="form-label">Due Date</label><input type="date" class="form-control"></div>
+        </div>
+        <hr>
+        <div class="fw-semibold mb-2">Line Items</div>
+        <table class="table table-sm border">
+          <thead class="table-light"><tr><th>Item</th><th>Qty</th><th>Rate (₹)</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="text" class="form-control form-control-sm" placeholder="Item description"></td>
+              <td><input type="number" class="form-control form-control-sm" value="1" style="width:70px"></td>
+              <td><input type="number" class="form-control form-control-sm" placeholder="0.00"></td>
+              <td class="align-middle text-muted">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-plus"></i> Add Line</button>
+        <div class="row justify-content-end mt-3">
+          <div class="col-md-4">
+            <div class="d-flex justify-content-between mb-1"><span>Subtotal</span><span>₹0.00</span></div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Tax (18% GST)</span><span>₹0.00</span>
+            </div>
+            <hr class="my-1">
+            <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>₹0.00</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-primary"><i class="bi bi-download me-1"></i>Save & Download PDF</button>
+        <button type="button" class="btn btn-primary">Create Invoice</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

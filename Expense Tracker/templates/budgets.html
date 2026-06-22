@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Budgets{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="fw-bold mb-0">Budget Management</h5>
+  <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addBudgetModal">
+    <i class="bi bi-plus-lg"></i> Set Budget
+  </button>
+</div>
+
+{% if budget_data %}
+<div class="row g-3 mb-4">
+  {% for bd in budget_data %}
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <h6 class="fw-semibold mb-0">{{ bd.budget.category.name if bd.budget.category_id else 'Overall' }}</h6>
+            <small class="text-muted">{{ bd.budget.month }}/{{ bd.budget.year }} · {{ bd.budget.period }}</small>
+          </div>
+          <form method="POST" onsubmit="return confirm('Delete budget?')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="{{ bd.budget.id }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </div>
+        <div class="d-flex justify-content-between small mb-1">
+          <span>Spent: <strong>₹{{ "%.2f"|format(bd.spent) }}</strong></span>
+          <span>Limit: <strong>₹{{ "%.2f"|format(bd.budget.limit_amount) }}</strong></span>
+        </div>
+        <div class="progress mb-1" style="height:10px">
+          <div class="progress-bar {{ 'bg-danger' if bd.pct >= 90 else 'bg-warning' if bd.pct >= 70 else 'bg-success' }}"
+               style="width:{{ bd.pct }}%"></div>
+        </div>
+        <small class="{{ 'text-danger fw-semibold' if bd.pct >= 90 else 'text-muted' }}">
+          {{ bd.pct }}% used
+          {% if bd.pct >= 90 %} <i class="bi bi-exclamation-triangle"></i> Budget alert!{% endif %}
+        </small>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center text-muted py-5">
+  <i class="bi bi-pie-chart fs-1"></i>
+  <p class="mt-2">No budgets set. Click "Set Budget" to get started.</p>
+</div>
+{% endif %}
+
+<!-- Add Budget Modal -->
+<div class="modal fade" id="addBudgetModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST">
+        <input type="hidden" name="action" value="add">
+        <div class="modal-header"><h5 class="modal-title">Set Budget</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Category <small class="text-muted">(leave blank for overall)</small></label>
+              <select name="category_id" class="form-select">
+                <option value="">Overall Budget</option>
+                {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Limit Amount (₹)</label>
+              <input type="number" name="limit_amount" class="form-control" step="0.01" min="1" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Period</label>
+              <select name="period" class="form-select">
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Month</label>
+              <input type="number" name="month" class="form-control" min="1" max="12" value="{{ today.month }}" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Year</label>
+              <input type="number" name="year" class="form-control" min="2000" max="2100" value="{{ today.year }}" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

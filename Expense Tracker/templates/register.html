@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block auth_content %}
+<div class="auth-card">
+  <div class="auth-logo">
+    <div class="logo-icon"><i class="bi bi-building-fill-gear"></i></div>
+    <h4>Create Account</h4>
+    <p>Join your business workspace</p>
+  </div>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label fw-medium">Full Name</label>
+      <input type="text" name="name" class="form-control" placeholder="John Smith" required autofocus>
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-medium">Email</label>
+      <input type="email" name="email" class="form-control" placeholder="you@company.com" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-medium">Password</label>
+      <input type="password" name="password" class="form-control" placeholder="Min. 6 characters" required minlength="6">
+    </div>
+    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Create Account</button>
+  </form>
+  <p class="text-center mt-3 mb-0 small text-muted">
+    Already have an account? <a href="{{ url_for('login') }}" class="text-primary fw-medium">Sign In</a>
+  </p>
+</div>
+{% endblock %}
